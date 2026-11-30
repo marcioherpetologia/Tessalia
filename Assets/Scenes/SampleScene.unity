@@ -1064,6 +1064,8 @@ GameObject:
   - component: {fileID: 724192987}
   - component: {fileID: 724192984}
   - component: {fileID: 724192988}
+  - component: {fileID: 724192989}
+  - component: {fileID: 724192990}
   m_Layer: 7
   m_Name: Player
   m_TagString: Player
@@ -1206,6 +1208,36 @@ MonoBehaviour:
   whatIsTarget:
     serializedVersion: 2
     m_Bits: 256
+--- !u!114 &724192989
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724192982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 331fbabb8c89f2143b789d075cf3f6b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityVFX
+  onDamageMaterial: {fileID: 2100000, guid: 9ab2bc7e43fd2e1409311236cf912750, type: 2}
+  onDamageVFXDuration: 0.2
+--- !u!114 &724192990
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 724192982}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c26fd407dd310aa4a84718028f24e8a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityHealth
+  maxHP: 100
+  isDead: 0
+  knockbackPower: {x: 1.5, y: 2.5}
+  knockbackDuration: 0.2
 --- !u!1 &788753496
 GameObject:
   m_ObjectHideFlags: 0
@@ -1372,7 +1404,9 @@ GameObject:
   - component: {fileID: 1147353249}
   - component: {fileID: 1147353247}
   - component: {fileID: 1147353251}
+  - component: {fileID: 1147353253}
   - component: {fileID: 1147353252}
+  - component: {fileID: 1147353254}
   m_Layer: 8
   m_Name: EnemySkeleton
   m_TagString: Untagged
@@ -1422,7 +1456,7 @@ Transform:
   m_GameObject: {fileID: 1147353246}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -8.06, y: -0.7, z: 0}
+  m_LocalPosition: {x: 11.18, y: -0.7, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1528,6 +1562,38 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   maxHP: 100
   isDead: 0
+  knockbackPower: {x: 0, y: 0}
+  knockbackDuration: 0
+--- !u!114 &1147353253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147353246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 331fbabb8c89f2143b789d075cf3f6b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityVFX
+  onDamageMaterial: {fileID: 2100000, guid: 9ab2bc7e43fd2e1409311236cf912750, type: 2}
+  onDamageVFXDuration: 0.2
+--- !u!114 &1147353254
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1147353246}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c26fd407dd310aa4a84718028f24e8a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EntityHealth
+  maxHP: 100
+  isDead: 0
+  knockbackPower: {x: 1.5, y: 2.5}
+  knockbackDuration: 0.2
 --- !u!1 &1381435471
 GameObject:
   m_ObjectHideFlags: 0
