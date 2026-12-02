@@ -13,7 +13,7 @@ public class EntityCombat : MonoBehaviour
 
     private Collider2D[] GetDetectionColliders()
     {
-        return Physics2D.OverlapCircleAll(transform.position, targetCheckRadius, whatIsTarget);
+        return Physics2D.OverlapCircleAll(targetCheck.position, targetCheckRadius, whatIsTarget);
     }
 
     public void PerformAttack()

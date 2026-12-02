@@ -17,7 +17,7 @@ public class EnemyBattleState : EnemyState
         
         UpdateTimeInBattle();
 
-        player ??= player = enemy.GetPlayerReference(); // mesma semantica do if abaixo
+        player ??= enemy.GetPlayerReference(); // mesma semantica do if abaixo
         
         //if (player == null)
             //player = enemy.GetPlayerReference();
