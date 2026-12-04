@@ -272,7 +272,7 @@ Transform:
   m_GameObject: {fileID: 112378534}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.44, y: 0.06, z: 0}
+  m_LocalPosition: {x: 0.44, y: 0.055, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -723,7 +723,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.2778025, y: -0.88130975, z: -10}
+  m_LocalPosition: {x: -7.2778025, y: -0.89430976, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1025,7 +1025,7 @@ Transform:
   m_GameObject: {fileID: 634278677}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.2778, y: -0.88130975, z: -10}
+  m_LocalPosition: {x: -7.2778, y: -0.8943097, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1116,7 +1116,7 @@ Transform:
   m_GameObject: {fileID: 724192982}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 6.06, y: -0.73, z: 0}
+  m_LocalPosition: {x: 6.06, y: -0.743, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1187,8 +1187,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.35728246}
-  m_Size: {x: 0.74565816, y: 1.8046848}
+  m_Offset: {x: 0, y: -0.3551227}
+  m_Size: {x: 0.74565816, y: 1.8003652}
   m_Direction: 0
 --- !u!114 &724192988
 MonoBehaviour:
@@ -1237,8 +1237,8 @@ MonoBehaviour:
   currentHP: 0
   maxHP: 100
   isDead: 0
-  knockbackPower: {x: 1.5, y: 2.5}
-  heavyKnockbackPower: {x: 5, y: 5}
+  knockbackPower: {x: 1.5, y: 1}
+  heavyKnockbackPower: {x: 2, y: 2}
   knockbackDuration: 0.2
   heavyKnockbackDuration: 0.5
   heavyDamageThreshold: 0.3
@@ -1545,7 +1545,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 37731da1bfb09374096ddfbf5b7ca287, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EntityCombat
-  damage: 10
+  damage: 25
   targetCheck: {fileID: 2022405880}
   targetCheckRadius: 1
   whatIsTarget:
@@ -1578,10 +1578,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   currentHP: 0
-  maxHP: 100
+  maxHP: 25
   isDead: 0
-  knockbackPower: {x: 1.5, y: 2.5}
-  heavyKnockbackPower: {x: 5, y: 5}
+  knockbackPower: {x: 1.5, y: 1}
+  heavyKnockbackPower: {x: 2, y: 1}
   knockbackDuration: 0.2
   heavyKnockbackDuration: 0.5
   heavyDamageThreshold: 0.3

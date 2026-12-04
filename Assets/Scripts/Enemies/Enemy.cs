@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Enemy : Entity
@@ -6,6 +7,7 @@ public class Enemy : Entity
     public EnemyMoveState moveState;
     public EnemyAttackState attackState;
     public EnemyBattleState battleState;
+    public EnemyDeadState deadState;
 
     [Header("Movement Details")] 
     public float idleTime = 2;
@@ -24,6 +26,18 @@ public class Enemy : Entity
     public float battleTimeDuration = 5f;
     public float minRetreadDistance = 1.5f;
     public Vector2 retreadVelocity;
+
+    public override void EntityDeath()
+    {
+        base.EntityDeath();
+        
+        stateMachine.ChangeState(deadState);
+    }
+
+    private void HandlePlayerDeath()
+    {
+        stateMachine.ChangeState(idleState);
+    }
 
     public void TryEnterBattleState(Transform player)
     {
@@ -69,4 +83,13 @@ public class Enemy : Entity
         
     }
 
+    private void OnEnable()
+    {
+        Player.OnPlayerDeath += HandlePlayerDeath;
+    }
+
+    private void OnDisable()
+    {
+        Player.OnPlayerDeath -= HandlePlayerDeath;
+    }
 }

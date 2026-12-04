@@ -1,4 +1,3 @@
-
 using System.Collections;
 using UnityEngine;
 
@@ -49,6 +48,11 @@ public class Entity : MonoBehaviour
     public void CurrentStateAnimationTrigger()
     {
         stateMachine.currentState.CallAnimationTrigger();
+    }
+
+    public virtual void EntityDeath()
+    {
+        
     }
 
     public void ReceiveKnockback(Vector2 knockback, float duration)

@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Player : Entity
 {
+    public static event Action OnPlayerDeath;
+    
     public PlayerInputSet input { get; private set;}
     public PlayerIdleState idleState { get; private set; }
     public PlayerMoveState moveState  { get; private set; }
@@ -14,6 +16,7 @@ public class Player : Entity
     public PlayerDashState dashState  { get; private set; }
     public PlayerBasicAttackState basicAttackState { get; private set; }
     public PlayerJumpAttackState jumpAttackState { get; private set; }
+    public  PlayerDeadState deadState  { get; private set; }
     
     [Header("Move Details")]
     public float moveSpeed;
@@ -48,6 +51,7 @@ public class Player : Entity
         dashState = new PlayerDashState(this, stateMachine, "dash");
         basicAttackState = new PlayerBasicAttackState(this, stateMachine, "basicAttack");
         jumpAttackState = new PlayerJumpAttackState(this, stateMachine, "jumpAttack");
+        deadState = new PlayerDeadState(this, stateMachine, "dead");
     }
 
     protected override void Start()
@@ -55,6 +59,14 @@ public class Player : Entity
         base.Start();
         
         stateMachine.Initialize(idleState);
+    }
+
+    public override void EntityDeath()
+    {
+        base.EntityDeath();
+        
+        OnPlayerDeath?.Invoke();
+        stateMachine.ChangeState(deadState);
     }
 
     private void OnEnable()
