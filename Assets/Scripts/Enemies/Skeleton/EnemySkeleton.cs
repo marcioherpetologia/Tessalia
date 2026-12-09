@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class EnemySkeleton : Enemy
+public class EnemySkeleton : Enemy, ICounterable
 {
     protected override void Awake()
     {
@@ -11,6 +11,7 @@ public class EnemySkeleton : Enemy
         attackState = new EnemyAttackState(this, stateMachine, "attack");
         battleState = new EnemyBattleState(this, stateMachine, "battle");
         deadState = new EnemyDeadState(this, stateMachine, "idle");
+        stunnedState = new EnemyStunnedState(this, stateMachine, "stunned");
     }
 
     protected override void Start()
@@ -18,5 +19,11 @@ public class EnemySkeleton : Enemy
         base.Start();
         
         stateMachine.Initialize(idleState);
+    }
+
+    [ContextMenu("Stun Enemy")] // podemos clicar com botão direito do mouse no componente (script) em Play Mode e selecionar Stun Enemy
+    public void HandleCounter()
+    {
+        stateMachine.ChangeState(stunnedState);
     }
 }

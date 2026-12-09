@@ -8,6 +8,7 @@ public class Enemy : Entity
     public EnemyAttackState attackState;
     public EnemyBattleState battleState;
     public EnemyDeadState deadState;
+    public EnemyStunnedState stunnedState;
 
     [Header("Movement Details")] 
     public float idleTime = 2;
@@ -26,7 +27,14 @@ public class Enemy : Entity
     public float battleTimeDuration = 5f;
     public float minRetreadDistance = 1.5f;
     public Vector2 retreadVelocity;
+    
+    [Header("Stunned Details")]
+    public float stunnedDuration = 1f;
+    public Vector2 stunnedVelocity = new Vector2(7, 7);
+    protected bool canBeStunned;
 
+    public void EnableCounterWindow(bool enable) => canBeStunned = enable;
+    
     public override void EntityDeath()
     {
         base.EntityDeath();

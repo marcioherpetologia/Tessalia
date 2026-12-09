@@ -20,8 +20,8 @@ public class EntityCombat : MonoBehaviour
     {
         foreach (var target in GetDetectionColliders())
         {
-            EntityHealth targetHealth = target.GetComponent<EntityHealth>();
-            targetHealth?.TakeDamage(damage,transform);
+            IDamageable damageable = target.GetComponent<IDamageable>();
+            damageable?.TakeDamage(damage, transform);
         }
     }
     

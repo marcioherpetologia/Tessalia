@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class EntityHealth : MonoBehaviour
+public class EntityHealth : MonoBehaviour, IDamageable
 {
     private Entity entity;
     private EntityVFX entityVFX;

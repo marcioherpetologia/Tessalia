@@ -45,6 +45,9 @@ TagManager:
   - name: Ground
     uniqueID: 4138419455
     locked: 0
+  - name: Chest
+    uniqueID: 2369019673
+    locked: 0
   - name: Enemies
     uniqueID: 556016595
     locked: 0
