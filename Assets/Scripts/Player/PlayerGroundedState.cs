@@ -13,11 +13,14 @@ public class PlayerGroundedState : PlayerState // Esta classe ser√° uma combina√
         if(rb.linearVelocity.y < 0 && !player.groundDetected)
             stateMachine.ChangeState(player.fallState);
         
-        if (input.Player.Jump.WasPerformedThisFrame()) 
+        if (input.Player.Jump.WasPressedThisFrame()) 
             stateMachine.ChangeState(player.jumpState);
         
-        if(input.Player.Attack.WasPerformedThisFrame())
+        if(input.Player.Attack.WasPressedThisFrame())
             stateMachine.ChangeState(player.basicAttackState);
+        
+        if(input.Player.CounterAttack.WasPressedThisFrame())
+            stateMachine.ChangeState(player.counterAttackState);
             
     }
 }

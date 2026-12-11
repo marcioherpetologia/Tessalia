@@ -24,6 +24,9 @@ public class EnemySkeleton : Enemy, ICounterable
     [ContextMenu("Stun Enemy")] // podemos clicar com botão direito do mouse no componente (script) em Play Mode e selecionar Stun Enemy
     public void HandleCounter()
     {
+        if(canBeStunned == false)
+            return;
+        
         stateMachine.ChangeState(stunnedState);
     }
 }

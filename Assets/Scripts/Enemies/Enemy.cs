@@ -31,7 +31,7 @@ public class Enemy : Entity
     [Header("Stunned Details")]
     public float stunnedDuration = 1f;
     public Vector2 stunnedVelocity = new Vector2(7, 7);
-    protected bool canBeStunned;
+    [SerializeField] protected bool canBeStunned;
 
     public void EnableCounterWindow(bool enable) => canBeStunned = enable;
     
